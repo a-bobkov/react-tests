@@ -1,4 +1,4 @@
-import Task from './Task.jsx';
+import { Task } from './Task.jsx';
 
 export default function TaskList({tasks, onChangeTask, onDeleteTask})
 {

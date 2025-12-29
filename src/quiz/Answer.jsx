@@ -1,6 +1,9 @@
 import { useState } from 'react';
 
-export default function Answer({isDisabled, onAnswer}) {
+export default function Answer({ isDisabled, onAnswer })
+{
+  console.log(`Answer: ${ isDisabled }`);
+
   const [answer, setAnswer] = useState('');
 
   return (
@@ -17,12 +20,14 @@ export default function Answer({isDisabled, onAnswer}) {
     </form>
   );
 
-  async function handleSubmit(event) {
+  async function handleSubmit( event )
+  {
     event.preventDefault();
     onAnswer(answer);
   }
 
-  function handleTextareaChange(event) {
+  function handleTextareaChange( event )
+  {
     setAnswer(event.target.value);
   }
 }

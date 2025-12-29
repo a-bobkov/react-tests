@@ -1,6 +1,5 @@
-// https://react.dev/learn/choosing-the-state-structure
-
-import { useState } from 'react';
+import { useTasks } from './useTasks/useTasks.js';
+import { NotificationsProvider } from './notifications/NotificationsProvider.jsx';
 import TaskAdd from './TaskAdd.jsx';
 import TaskList from './TaskList.jsx';
 import TaskCount from './TaskCount.jsx';
@@ -9,49 +8,22 @@ import "./styles.css";
 
 export default function App()
 {
-  const [tasks, setTasks] = useState(initialTasks);
-  const [id, setId] = useState(initialTasks.length);
+  const { tasks, tasksApi } = useTasks( initialTasks );
 
   return (
-    <>
+    <NotificationsProvider>
       <h1>Prague itinerary</h1>
       <TaskAdd
-        id={id}
-        onAddTask={onAddTask}
+        onAddTask={ tasksApi.addTask }
       />
       <TaskList
         tasks={tasks}
-        onChangeTask={onChangeTask}
-        onDeleteTask={onDeleteTask}
+        onChangeTask={ tasksApi.changeTask }
+        onDeleteTask={ tasksApi.deleteTask }
       />
       <TaskCount
         tasks={tasks}
       />
-    </>
+    </NotificationsProvider>
   );
-
-  function onAddTask(task)
-  {
-    setTasks([...tasks, task ]);
-
-    setId(id => id + 1);
-  }
-
-  function onChangeTask(changedTask)
-  {
-    const newTasks = tasks.map((task) =>
-      task.id === changedTask.id ? changedTask : task
-    );
-
-    setTasks(newTasks);
-  }
-
-  function onDeleteTask(taskId)
-  {
-    const newTasks = tasks.filter(
-      task => task.id !== taskId
-    );
-
-    setTasks(newTasks);
-  }
 }

@@ -1,18 +1,46 @@
-import { useState } from 'react';
+import {memo, useState} from 'react';
 import TaskDone from './TaskDone.jsx';
 import TaskEdit from './TaskEdit.jsx';
 import TaskView from './TaskView.jsx';
 import TaskDelete from './TaskDelete.jsx';
 
-export default function Task({task, onChangeTask, onDeleteTask})
+
+export const Task = memo(function Task({ task, onChangeTask, onDeleteTask })
 {
+  // 'use memo';
+
+  console.log(`Rendering Task for ${ task.id }`);
+
   const [isEditing, setIsEditing] = useState(false);
+
+  function onChangeDone(checked)
+  {
+    onChangeTask({
+      ...task,
+      done: checked,
+    });
+  }
+
+  function onSaveName(name)
+  {
+    onChangeTask({
+      ...task,
+      text: name,
+    });
+    setIsEditing(false);
+  }
+
+  function onEditName()
+  {
+    setIsEditing(true);
+  }
 
   return (
     <>
       <TaskDone
         isDone={task.done}
         onChangeDone={onChangeDone}
+        taskId={task.id}
       />
       {isEditing ? (
         <TaskEdit
@@ -31,26 +59,4 @@ export default function Task({task, onChangeTask, onDeleteTask})
       />
     </>
   );
-
-  function onChangeDone(checked)
-  {
-    onChangeTask({
-      ...task,
-      done: checked
-    });
-  }
-
-  function onSaveName(name)
-  {
-    onChangeTask({
-      ...task,
-      text: name
-    });
-    setIsEditing(false);
-  }
-
-  function onEditName()
-  {
-    setIsEditing(true);
-  }
-}
+});

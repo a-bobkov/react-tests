@@ -1,6 +1,13 @@
-export default function TaskDone({isDone, onChangeDone})
+export default function TaskDone({isDone, onChangeDone, taskId})
 {
-  console.log('isDone: ', isDone);
+  console.log(`Rendering TaskDone for ${ taskId }`);
+
+  function onChange(event)
+  {
+    const checked = event.target.checked;
+
+    onChangeDone( checked );
+  }
 
   return (
     <input
@@ -9,9 +16,4 @@ export default function TaskDone({isDone, onChangeDone})
       onChange={onChange}
     />
   );
-
-  function onChange(event)
-  {
-    onChangeDone(event.target.checked);
-  }
 }

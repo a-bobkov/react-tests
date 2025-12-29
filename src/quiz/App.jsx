@@ -2,7 +2,10 @@ import { useState } from 'react';
 import Answer from './Answer.jsx';
 import AnswerError from './AnswerError.jsx';
 
-export default function App() {
+export default function App()
+{
+  console.log(`App`);
+
   const [status, setStatus] = useState('typing');
   const [error, setError] = useState(null);
 
@@ -28,12 +31,17 @@ export default function App() {
 
   async function onAnswer(answer) {
     try {
+      console.log(`Before setStatus submitting`);
       setStatus('submitting');
+      console.log(`Before setError null`);
       setError(null);
       await submitForm(answer);
+      console.log(`Before setStatus success`);
       setStatus('success');
     } catch (err) {
+      console.log(`Before setStatus typing`);
       setStatus('typing');
+      console.log(`Before setError err`);
       setError(err);
     }
   }
@@ -41,7 +49,11 @@ export default function App() {
 
 async function submitForm(answer)
 {
+  console.log(`Starting submitForm`);
+
   await delay(1500);
+
+  console.log(`After delay`);
 
   let shouldError = answer.toLowerCase() !== 'lima'
 

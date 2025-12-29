@@ -1,13 +1,15 @@
 export default function TaskDelete({taskId, onDeleteTask})
 {
-  return (
-    <button onClick={onClickDelete}>
-      Delete
-    </button>
-  );
+  console.log(`Rendering TaskDelete for ${ taskId }`);
 
   function onClickDelete()
   {
     onDeleteTask(taskId)
   }
+
+  return (
+    <button onClick={onClickDelete}>
+      Delete
+    </button>
+  );
 }
